@@ -20,8 +20,8 @@ diff и результаты. Для отправки ветки, открыти
 - Интерфейс WebAssembly описан в [README](README.md#интерфейс-webassembly).
   Экспорты `expand_it`, `expand_timeline` и `next_steps` возвращают
   JSON с результатом или объектом диагностики.
-- Ядро берётся из [Cyclorithm](https://github.com/MaksPV/cyclorithm) и
-  закреплено коммитом в `Cargo.toml` и `Cargo.lock`. Используйте
+- Ядро берётся из [Cyclorithm](https://github.com/MaksPV/cyclorithm) по ветке
+  `main` (`Cargo.toml`), точный коммит закреплён в `Cargo.lock`. Используйте
   `cyclorithm_core::api` для вызова движка. Правила языка описаны
   в документации Cyclorithm.
 - Библиотеки с сайта перечислены в `libs/manifest.json` и загружаются
