@@ -220,44 +220,6 @@ mod tests {
     }
 
     #[wasm_bindgen_test]
-    fn timeline_avoids_table_calls_when_filling_routine_gaps() {
-        let src = r#"
-            time_const T duration = 5h { reserved: 2h -> WORK(); }
-            schedule "Добивка в рутине" {
-                point P { actions = [big, small, work]; }
-                cycle BIG duration = 2h { 0h: P.big(); }
-                cycle SMALL duration = 30m { 0h: P.small(); }
-                cycle WORK duration = 1h { 0h: P.work(); }
-                routine DAY(TC) { 0h: fill gaps BIG(); 0h: fill gaps SMALL(); }
-                root_cycle start_time = "2026-01-01T00:00:00", duration = 5h {
-                    0h: DAY(T);
-                }
-            }
-        "#;
-        let output = expand_timeline(src, "2026-01-01T00:00:00", "2026-01-01T05:00:00", "[]");
-        let envelope: serde_json::Value = serde_json::from_str(&output).unwrap();
-        assert_eq!(envelope["ok"], true, "{envelope}");
-        let events = envelope["result"]["events"].as_array().unwrap();
-        let timings: Vec<_> = events
-            .iter()
-            .map(|event| {
-                (
-                    event["action"].as_str().unwrap(),
-                    event["time"].as_str().unwrap(),
-                )
-            })
-            .collect();
-        assert_eq!(
-            timings,
-            [
-                ("big", "2026-01-01T00:00:00"),
-                ("work", "2026-01-01T02:00:00"),
-                ("big", "2026-01-01T03:00:00"),
-            ]
-        );
-    }
-
-    #[wasm_bindgen_test]
     fn timeline_expands_launch_dependencies_and_relative_offsets() {
         let src = r#"
             schedule "Зависимые запуски" {

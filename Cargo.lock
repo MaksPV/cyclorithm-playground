@@ -26,8 +26,8 @@ checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
 
 [[package]]
 name = "cyclorithm-core"
-version = "0.3.2"
-source = "git+https://github.com/MaksPV/cyclorithm?rev=4d700c49a116fc10e7efade6a3a25aeb2a4747dc#4d700c49a116fc10e7efade6a3a25aeb2a4747dc"
+version = "0.4.0"
+source = "git+https://github.com/MaksPV/cyclorithm?branch=main#5415ea8ceb7df384aeef705822ec4242f5c61971"
 dependencies = [
  "pest",
  "pest_derive",
